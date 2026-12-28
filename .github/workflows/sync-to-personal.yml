@@ -1,0 +1,22 @@
+name: Sync to AURA_Main for GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push to taku11-24/AURA_Main
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          git push --force https://x-access-token:${DEPLOY_TOKEN}@github.com/taku11-24/AURA_Main.git HEAD:main
