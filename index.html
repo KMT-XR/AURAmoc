@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spatial Layout Planner - AR Mock</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      height: 6vh;
+      min-height: 44px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .title span {
+      color: #2dd4bf;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+    }
+    .controls button {
+      background: #334155;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .controls button.active {
+      background: #0d9488;
+      border-color: #2dd4bf;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      height: 94vh;
+      width: 100%;
+    }
+    .pane {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid #334155;
+      min-width: 0;
+    }
+    .pane:last-child {
+      border-right: none;
+    }
+    .pane.hidden {
+      display: none;
+    }
+    .pane-bar {
+      height: 32px;
+      background: #172033;
+      border-bottom: 1px solid #334155;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .badge {
+      background: #0f766e;
+      color: #ccfbf1;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+    iframe {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #0b1120;
+    }
+    @media (max-width: 768px) {
+      main {
+        flex-direction: column;
+      }
+      .pane {
+        border-right: none;
+        border-bottom: 1px solid #334155;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title"><span>Spatial Layout Planner</span> | XREAL AURA Mock</div>
+    <div class="controls">
+      <button id="btn-split" class="active" onclick="setView('split')">左右分割</button>
+      <button id="btn-left" onclick="setView('left')">グラス側のみ</button>
+      <button id="btn-right" onclick="setView('right')">視界側のみ</button>
+    </div>
+  </header>
+  <main>
+    <section id="pane-left" class="pane">
+      <div class="pane-bar">
+        <span>model.html</span>
+        <span class="badge">ARグラス イメージ</span>
+      </div>
+      <iframe src="./model.html" title="AR Glass Model View"></iframe>
+    </section>
+    <section id="pane-right" class="pane">
+      <div class="pane-bar">
+        <span>screen.html</span>
+        <span class="badge">ユーザー視界 UI</span>
+      </div>
+      <iframe src="./screen.html" title="User Screen View"></iframe>
+    </section>
+  </main>
+  <script>
+    function setView(mode) {
+      const left = document.getElementById('pane-left');
+      const right = document.getElementById('pane-right');
+      document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active'));
+      if (mode === 'split') {
+        left.classList.remove('hidden');
+        right.classList.remove('hidden');
+        document.getElementById('btn-split').classList.add('active');
+      } else if (mode === 'left') {
+        left.classList.remove('hidden');
+        right.classList.add('hidden');
+        document.getElementById('btn-left').classList.add('active');
+      } else {
+        left.classList.add('hidden');
+        right.classList.remove('hidden');
+        document.getElementById('btn-right').classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
